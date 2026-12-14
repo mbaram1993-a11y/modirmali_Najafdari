@@ -8,6 +8,7 @@ import android.os.Bundle;
 import android.view.ViewGroup;
 import android.view.Window;
 import android.webkit.ServiceWorkerController;
+import android.webkit.ServiceWorkerClient;
 import android.webkit.ServiceWorkerWebSettings;
 import android.webkit.ValueCallback;
 import android.webkit.WebResourceRequest;
@@ -17,7 +18,6 @@ import android.webkit.WebChromeClient;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.core.view.WindowCompat;
-import androidx.webkit.ServiceWorkerClientCompat;
 import androidx.webkit.WebViewAssetLoader;
 import androidx.webkit.WebViewClientCompat;
 
@@ -63,7 +63,7 @@ public final class MainActivity extends Activity {
                 serviceWorkerController.getServiceWorkerWebSettings();
         serviceWorkerSettings.setAllowFileAccess(false);
         serviceWorkerSettings.setBlockNetworkLoads(false);
-        serviceWorkerController.setServiceWorkerClient(new ServiceWorkerClientCompat() {
+        serviceWorkerController.setServiceWorkerClient(new ServiceWorkerClient() {
             @Override
             public android.webkit.WebResourceResponse shouldInterceptRequest(
                     WebResourceRequest request) {
